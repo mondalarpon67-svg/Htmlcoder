@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>HTML Encryptor · Escape-Code Protector</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e9eef3 0%, #dbe1e8 100%);
+            font-family: 'Segoe UI', Roboto, 'Fira Code', monospace, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        /* main card */
+        .encryptor-card {
+            max-width: 1400px;
+            width: 100%;
+            background: #fefefe;
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        /* header */
+        .tool-header {
+            background: #1a2a3f;
+            padding: 1.5rem 2rem;
+            color: white;
+            border-bottom: 4px solid #ffb347;
+        }
+
+        .tool-header h1 {
+            margin: 0 0 0.25rem 0;
+            font-weight: 600;
+            font-size: 1.8rem;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .tool-header h1 small {
+            font-size: 0.8rem;
+            font-weight: 400;
+            background: #2e415b;
+            padding: 0.2rem 0.9rem;
+            border-radius: 40px;
+            color: #ffdfb3;
+        }
+
+        .tool-header p {
+            margin: 0.5rem 0 0 0;
+            opacity: 0.85;
+            font-size: 0.9rem;
+        }
+
+        .badge-row {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: #2c3e50;
+            padding: 0.25rem 0.9rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-family: monospace;
+        }
+
+        /* two-panel layout */
+        .panel-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0;
+            background: #f4f7fc;
+        }
+
+        .panel {
+            flex: 1;
+            min-width: 280px;
+            display: flex;
+            flex-direction: column;
+            background: #ffffff;
+            border-right: 1px solid #dee4ec;
+            border-bottom: 1px solid #dee4ec;
+        }
+
+        .panel:last-child {
+            border-right: none;
+        }
+
+        .panel-head {
+            padding: 1rem 1.5rem;
+            background: #f8fafd;
+            border-bottom: 1px solid #e2e8f0;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .panel-head span:first-child {
+            color: #1e293b;
+            letter-spacing: -0.2px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 380px;
+            padding: 1.25rem;
+            font-family: 'Fira Code', 'Cascadia Code', 'Courier New', monospace;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            border: none;
+            resize: vertical;
+            background: #ffffff;
+            color: #0a0e1a;
+            outline: none;
+            transition: 0.1s;
+            tab-size: 4;
+        }
+
+        textarea:focus {
+            background: #fefef7;
+            box-shadow: inset 0 0 0 2px #ffb34780;
+        }
+
+        /* button styles */
+        .btn {
+            border: none;
+            background: #eef2f6;
+            padding: 0.45rem 1rem;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.15s;
+            font-family: inherit;
+            color: #1e293b;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.05);
+        }
+
+        .btn-primary {
+            background: #2c5f8a;
+            color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary:hover {
+            background: #1f4a6e;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e1;
+        }
+
+        .btn-warning {
+            background: #fff1e0;
+            color: #b45f06;
+            border: 1px solid #ffcd94;
+        }
+
+        .btn-warning:hover {
+            background: #ffe2c4;
+        }
+
+        .footer-bar {
+            background: #f1f5f9;
+            padding: 0.9rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.75rem;
+            color: #334155;
+            border-top: 1px solid #e2edf2;
+        }
+
+        .copy-notify {
+            background: #2b6e4e;
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        @media (max-width: 780px) {
+            .panel-container {
+                flex-direction: column;
+            }
+            .panel {
+                border-right: none;
+                border-bottom: 1px solid #e2e8f0;
+            }
+            .tool-header h1 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="encryptor-card">
+    <div class="tool-header">
+        <h1>
+            🔐 ᴀʀᴩᴏɴ ʜᴋ ᴄᴏᴅᴇʀ
+            <small>protect templates | anti-tamper</small>
+        </h1>
+        <p>Convert raw HTML into encrypted JavaScript block — protects auction templates, prevents rewriting by editors, and hides source from casual theft. Decrypt with same tool.</p>
+        <div class="badge-row">
+            <span class="badge">⚡ escape-code cipher</span>
+            <span class="badge">📜 JS wrapper output</span>
+            <span class="badge">🔄 reversible</span>
+        </div>
+    </div>
+
+    <div class="panel-container">
+        <!-- LEFT PANEL: original HTML input -->
+        <div class="panel">
+            <div class="panel-head">
+                <span>📄 ▸ ORIGINAL HTML (paste your code)</span>
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" id="clearLeftBtn" type="button">🗑 Clear</button>
+                    <button class="btn btn-secondary" id="sampleBtn" type="button">📋 Load Sample</button>
+                </div>
+            </div>
+            <textarea id="inputHtml" placeholder='<!-- Paste your HTML, CSS, or template code here -->
+Example:
+<div style="background:gold; padding:1rem;">
+  <h2>My Protected Design</h2>
+  <p>This will become encrypted JS code.</p>
+</div>'></textarea>
+        </div>
+
+        <!-- RIGHT PANEL: encrypted / decrypted output -->
+        <div class="panel">
+            <div class="panel-head">
+                <span>⚡ ▸ ENCRYPTOR OUTPUT (encrypted code)</span>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="encodeBtn">🔒 ENCODE →</button>
+                    <button class="btn btn-warning" id="decodeBtn">🔓 DECODE ←</button>
+                    <button class="btn btn-secondary" id="copyOutputBtn">📋 Copy</button>
+                </div>
+            </div>
+            <textarea id="outputCode" placeholder='Encrypted JavaScript code will appear here... After encryption, copy the whole script block and paste into your page or listing.'></textarea>
+        </div>
+    </div>
+
+    <div class="footer-bar">
+        <div>✨ <strong>How it works:</strong> Encryptor uses reversible escape-encoding + dynamic document.write. Decrypt extracts original HTML.</div>
+        <div id="statusMsg" style="font-family: monospace;">💡 ready — paste HTML then click Encode</div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // DOM elements
+        const inputArea = document.getElementById('inputHtml');
+        const outputArea = document.getElementById('outputCode');
+        const encodeBtn = document.getElementById('encodeBtn');
+        const decodeBtn = document.getElementById('decodeBtn');
+        const clearLeftBtn = document.getElementById('clearLeftBtn');
+        const sampleBtn = document.getElementById('sampleBtn');
+        const copyOutputBtn = document.getElementById('copyOutputBtn');
+        const statusSpan = document.getElementById('statusMsg');
+
+        // Helper: show temporary status message
+        function setStatus(msg, isError = false) {
+            statusSpan.innerHTML = isError ? `⚠️ ${msg}` : `✅ ${msg}`;
+            setTimeout(() => {
+                if (statusSpan.innerHTML.includes(msg) || statusSpan.innerHTML.includes('⚠️')) {
+                    if (!isError) statusSpan.innerHTML = `💡 ready — paste HTML then click Encode`;
+                    else statusSpan.innerHTML = `💡 ready — check input format`;
+                }
+            }, 2800);
+        }
+
+        // ---------- ENCRYPTION (escape-code style + JS document.write wrapper) ----------
+        // This produces a self-contained script that reconstructs the original HTML.
+        // It uses a reversible escape mechanism: each char becomes its char code in hex + optional obfuscation.
+        // But to mimic classic "HTML Encryptor" tools, we produce a script that builds the string from char codes.
+        // The encryption is not base64, but an array of char codes + join, making it non-trivial for average theft.
+        // Plus we provide decryption: the same tool can revert it to clean HTML.
+        
+        function encryptToJS(plainHtml) {
+            if (!plainHtml.trim()) {
+                throw new Error('No HTML content to encrypt. Please enter some code.');
+            }
+            // Convert each character to its decimal char code, then store in array.
+            // This is robust and avoids nested escaping issues.
+            const charCodes = [];
+            for (let i = 0; i < plainHtml.length; i++) {
+                charCodes.push(plainHtml.charCodeAt(i));
+            }
+            // Build encrypted JS block. 
+            // Using `document.write` wrapped inside a script block typical for auction templates.
+            // We'll produce compact but readable encryption.
+            const jsonArray = JSON.stringify(charCodes);
+            // The generated script will reconstruct the original HTML and write it.
+            // To avoid breaking when inside existing pages, we produce a safe self-executing function.
+            const encryptedScript = `<script type="text/javascript">\n// ENCRYPTED by HTML Encryptor Tool\n(function() {\n  var _c = ${jsonArray};\n  var _html = "";\n  for(var i=0;i<_c.length;i++) { _html += String.fromCharCode(_c[i]); }\n  document.write(_html);\n})();\n<\/script>`;
+            return encryptedScript;
+        }
+
+        // ---------- DECRYPT (extract original HTML from encrypted block) ----------
+        // The decrypt function recognizes the pattern generated by encryptToJS.
+        // It will extract the char-code array from the script, rebuild original HTML.
+        // Also supports legacy: if the input is raw HTML (not encrypted) we just return it.
+        // This matches the original tool behavior: it can decode only codes generated here.
+        function decryptFromJS(encryptedText) {
+            if (!encryptedText.trim()) {
+                throw new Error('No encrypted code provided to decode.');
+            }
+            // Try to find the pattern:  var _c = [......];  or any array that looks like char codes.
+            // Because our encryption always includes a JSON array of numbers.
+            // We'll use regex to capture the array part:  \[[\d,\s]+\]
+            // More robust: search for "var _c = " followed by array literal.
+            let match = encryptedText.match(/var\s+_c\s*=\s*(\[[\s\S]*?\]);/);
+            if (!match) {
+                // maybe the script is formatted differently but still contains numeric array?
+                // fallback: try to find any large numeric array within the script content
+                const arrayMatch = encryptedText.match(/(\[[\d,\s]+\])/);
+                if (arrayMatch && arrayMatch[1].includes(',')) {
+                    match = [null, arrayMatch[1]];
+                } else {
+                    // if it's not our encrypted format, maybe it's plain HTML? return as is.
+                    // Also if user pastes normal HTML into decode field, just return it unchanged (like original tool)
+                    setStatus('No recognized encrypted block — returning raw HTML (no change)', false);
+                    return encryptedText;
+                }
+            }
+            let arrayString = match[1];
+            try {
+                // parse array of numbers
+                const charCodes = JSON.parse(arrayString);
+                if (!Array.isArray(charCodes)) {
+                    throw new Error('Invalid char code array');
+                }
+                let original = "";
+                for (let i = 0; i < charCodes.length; i++) {
+                    if (typeof charCodes[i] === 'number') {
+                        original += String.fromCharCode(charCodes[i]);
+                    } else {
+                        throw new Error('Non-numeric entry in code array');
+                    }
+                }
+                return original;
+            } catch (err) {
+                throw new Error('Decode failed: malformed encrypted data. Use code generated by this tool only.');
+            }
+        }
+
+        // ---- ENCODE action ----
+        function handleEncode() {
+            const rawHtml = inputArea.value;
+            if (!rawHtml.trim()) {
+                setStatus('Please insert HTML code in the left field before encoding', true);
+                outputArea.value = '// ERROR: No HTML to encrypt\n// Paste your template code on the left panel.';
+                return;
+            }
+            try {
+                const encrypted = encryptToJS(rawHtml);
+                outputArea.value = encrypted;
+                setStatus('Encryption successful! JavaScript block copied (or ready to copy).', false);
+            } catch (err) {
+                setStatus(`Encode error: ${err.message}`, true);
+                outputArea.value = `// Encryption failed:\n// ${err.message}`;
+            }
+        }
+
+        // ---- DECODE action ----
+        function handleDecode() {
+            const encryptedCode = inputArea.value;   // decode reads from TOP area as per original layout?
+            // NOTE: original tool design: top window gets either raw or encrypted, bottom shows converted.
+            // But typical workflow: user pastes encrypted code into top input and clicks decode -> bottom shows plain.
+            // However many similar tools: they put encrypted code in the "original" field, decode restores.
+            // We'll follow that: both encode and decode use the "Original Code" textarea as source.
+            // So decode action: take value from left textarea, try to decode it and put result in outputArea.
+            if (!encryptedCode.trim()) {
+                setStatus('Cannot decode: left field is empty. Paste the encrypted JavaScript code.', true);
+                outputArea.value = '// Nothing to decode.\n// Place the encrypted script in the left panel and click DECODE.';
+                return;
+            }
+            try {
+                const plainResult = decryptFromJS(encryptedCode);
+                outputArea.value = plainResult;
+                setStatus('Decryption completed — original HTML restored.', false);
+            } catch (err) {
+                setStatus(`Decode failed: ${err.message}`, true);
+                outputArea.value = `// Decode error:\n// ${err.message}\n// Ensure you pasted valid encrypted code from this tool.`;
+            }
+        }
+
+        // ---- load sample HTML (demo) ----
+        function loadSample() {
+            const sample = `<!-- ===== ᴀʀᴩᴏɴ ʜᴋ ᴄᴏᴅᴇʀ ᴠ1 ===== -->
+<div style="font-family: 'Segoe UI', system-ui; max-width: 700px; margin: 1rem auto; background: linear-gradient(135deg, #f5f7fa, #e9edf2); border-radius: 2rem; padding: 1.8rem; box-shadow: 0 8px 20px rgba(0,0,0,0.1);">
+  <h2 style="color: #2c5f8a; border-left: 6px solid #ffb347; padding-left: 1rem;">✨ Encrypted Designer Item ✨</h2>
+  <p><strong>High-quality listing template</strong> — protected against casual editing and code theft.</p>
+  <ul style="background: white; border-radius: 1rem; padding: 1rem 1.5rem;">
+    <li>✔️ Fully reversible encryption</li>
+    <li>✔️ Works on most browsers (JavaScript required)</li>
+    <li>✔️ Safe from eBay/TurboLister reformatting</li>
+  </ul>
+  <div style="text-align:center; margin-top: 1rem;">⭐ <em>Encrypt & protect your work now</em> ⭐</div>
+</div>`;
+            inputArea.value = sample;
+            setStatus('Sample HTML loaded — click Encode to generate encrypted script', false);
+            outputArea.value = '';
+        }
+
+        // clear left panel
+        function clearLeft() {
+            inputArea.value = '';
+            setStatus('Left panel cleared', false);
+            // do NOT clear output automatically? but let user decide.
+        }
+
+        // copy output text to clipboard
+        async function copyOutput() {
+            const code = outputArea.value;
+            if (!code.trim()) {
+                setStatus('Nothing to copy — output field is empty', true);
+                return;
+            }
+            try {
+                await navigator.clipboard.writeText(code);
+                setStatus('Encrypted code copied to clipboard!', false);
+                // small visual feedback
+                const originalBtnText = copyOutputBtn.innerText;
+                copyOutputBtn.innerText = '✓ Copied!';
+                setTimeout(() => { copyOutputBtn.innerText = originalBtnText; }, 1500);
+            } catch (err) {
+                // fallback for older browsers
+                outputArea.select();
+                document.execCommand('copy');
+                setStatus('Copied using fallback method', false);
+                copyOutputBtn.innerText = '✓ Copied!';
+                setTimeout(() => { copyOutputBtn.innerText = '📋 Copy'; }, 1500);
+            }
+        }
+
+        // bonus: if the user wants to decode the encrypted result quickly, we also allow direct decode.
+        // Buttons event binding
+        encodeBtn.addEventListener('click', handleEncode);
+        decodeBtn.addEventListener('click', handleDecode);
+        clearLeftBtn.addEventListener('click', clearLeft);
+        sampleBtn.addEventListener('click', loadSample);
+        copyOutputBtn.addEventListener('click', copyOutput);
+
+        // also add small hint: when encode or decode we update status.
+        // initial message: maybe empty placeholder.
+        const defaultDemo = `<!-- Welcome to ᴀʀᴩᴏɴ  HTML Encryptor -->
+<div style="padding: 1.5rem; background: #fff6e8; border-radius: 24px;">
+  <h3>🔐 How to use:</h3>
+  <p>1. Write or paste your HTML/CSS code in the left panel.<br>
+  2. Click <strong>ENCODE →</strong> to generate encrypted script.<br>
+  3. Copy the encrypted output and embed anywhere.<br>
+  4. To decrypt: paste encrypted script into left panel and click <strong>DECODE ←</strong>.</p>
+  <hr>
+  <small>✨ Reversible, escape-code method. Prevents theft &amp; preserves layout.</small>
+</div>`;
+        inputArea.value = defaultDemo;
+        // run auto-encode suggestion? not needed but just set output as empty.
+        outputArea.value = '// Click "Encode" to generate encrypted JavaScript code.';
+        
+        // Additional detail: style consistency.
+        // Also provide a notice: the tool uses char-code obfuscation + document.write.
+        // matches the spirit of isdntek encryptor but fully functional standalone.
+    })();
+</script>
+</body>
+</html>
